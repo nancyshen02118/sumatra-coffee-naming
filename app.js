@@ -57,6 +57,14 @@ function renderDetail() {
   const content=key==="position"?positioning[n.id][2]:n[key];
   const target=byId("detailPanel");
   target.replaceChildren(node("h3",key==="position"?positioning[n.id][1]:title),node("p",content));
+  if(key==="meaning" && n.meaningLinks){
+    const sources=node("div",null,"meaning-sources");
+    for(const [label,url] of n.meaningLinks){
+      const link=node("a",label);link.href=url;link.target="_blank";link.rel="noopener";
+      sources.append(link);
+    }
+    target.append(sources);
+  }
   if(key==="check" && n.link){
     const link=node("a","查看公开线索");link.href=n.link;link.target="_blank";link.rel="noopener";
     target.append(link);
@@ -84,7 +92,7 @@ function setActive(i) {
   document.body.dataset.mood=positioning[n.id][0];
   copy("context",recommendations[n.id]+" · "+n.angle);
   copy("position",positioning[n.id][1]);copy("chineseName",n.zh);copy("name",n.en);
-  copy("indonesianName",n.ind);copy("hook",n.hook);copy("lede",n.lede);
+  copy("englishLabel",n.enLabel || "英文");copy("indonesianName",n.ind);copy("hook",n.hook);copy("lede",n.lede);
   byId("collage").replaceChildren(...n.ideas.map(([title,caption],index)=>{
     const button=node("button",null,"tile");button.type="button";
     button.setAttribute("aria-label",title+"，"+caption);
@@ -123,7 +131,7 @@ function openNameTable() {
     brand.type="button";brand.append(node("small",displayName(n)),node("small",recommendations[n.id]));
     brand.addEventListener("click",()=>{setActive(i);dialog.close();byId("names").children[i].focus();});
     const label=node("td");label.append(brand);
-    const languages=node("td","英文 "+n.en);languages.append(node("small","印尼文 "+n.ind));
+    const languages=node("td",(n.enLabel || "英文")+" "+n.en);languages.append(node("small","印尼文 "+n.ind));
     const check=node("td",n.check);
     if(n.link){const link=node("a"," 查阅来源");link.href=n.link;link.target="_blank";link.rel="noopener";check.append(link);}
     tr.append(node("td",String(i+1).padStart(2,"0")),label,node("td",n.gloss),languages,node("td",n.sell),check);
