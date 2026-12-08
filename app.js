@@ -6,8 +6,7 @@ const positioning = {
   "distant-ridge":["premium","高端礼赠 · 克制沉静","深绿远山、柔雾和留白让画面安静。让原产地与批次证据承接礼赠所需的品质感。"],
   "notes-from-sumatra":["editorial","生活方式 · 温和礼赠","奶油纸张、木色与斜体标题像一份可以收藏的咖啡笔记。适合慢节奏内容、挂耳和小批次礼盒。"],
   "island-axis":["premium","现代精品 · 清晰有序","用深灰绿、硬边裁切和路线意象呈现结构感。全系列可以用统一的产区字段，吸引愿意比较豆款的顾客。"],
-  "barisan-ridge":["premium","山地专题 · 专业产区","深山绿与地貌大景形成专业调性。近景咖啡果提供产品触点，产地与山脉的关系由真实来源支持。"],
-  "island-contour":["editorial","设计型精品 · 视觉系列","象牙色、浅山影和清晰的等高线能统一多款陈列。图形是系列的共通点，具体产区决定每款的细节。"]
+  "barisan-ridge":["premium","山地专题 · 专业产区","深山绿与地貌大景形成专业调性。近景咖啡果提供产品触点，产地与山脉的关系由真实来源支持。"]
 };
 const recommendations={
   "island-ridge":"主品牌首选",
@@ -17,8 +16,7 @@ const recommendations={
   "distant-ridge":"礼赠专题",
   "notes-from-sumatra":"挂耳及礼盒系列",
   "island-axis":"创意备选",
-  "barisan-ridge":"产区专题",
-  "island-contour":"降为创意备选"
+  "barisan-ridge":"产区专题"
 };
 const byId = (id) => document.getElementById(id);
 const copy = (id,value) => { byId(id).textContent=value; };
@@ -81,13 +79,18 @@ function setActive(i) {
   document.body.dataset.mood=positioning[n.id][0];
   copy("context",recommendations[n.id]+" · "+n.angle);
   copy("position",positioning[n.id][1]);copy("chineseName",n.zh);copy("name",n.en);
-  byId("name").classList.toggle("long",n.en.length>15);
   copy("indo",n.ind);copy("hook",n.hook);copy("lede",n.lede);
   byId("posterOpen").hidden=!n.poster;
   byId("collage").replaceChildren(...n.ideas.map(([title,caption],index)=>{
     const button=node("button",null,"tile");button.type="button";
     button.setAttribute("aria-label",title+"，"+caption);
-    const photo=node("span",null,"tile-img");photo.style.backgroundImage='url("'+asset(n.id+"-mood-"+(index+1)+".jpg")+'")';
+    const filename=n.id+"-mood-"+(index+1)+".jpg";
+    const photo=node("img",null,"tile-img");
+    photo.alt="";
+    photo.decoding="async";
+    const image=asset(filename);
+    if(image!==filename) photo.addEventListener("error",()=>{photo.src=filename;},{once:true});
+    photo.src=image;
     button.append(photo);button.addEventListener("click",()=>selectVisual(index));
     return button;
   }));
