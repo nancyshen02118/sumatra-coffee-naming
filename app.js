@@ -56,7 +56,19 @@ function renderDetail() {
   const n=names[active], [title,key]=panels[activeTab];
   const content=key==="position"?positioning[n.id][2]:n[key];
   const target=byId("detailPanel");
-  target.replaceChildren(node("h3",key==="position"?positioning[n.id][1]:title),node("p",content));
+  target.replaceChildren(node("h3",key==="position"?positioning[n.id][1]:title));
+  if(key==="meaning"){
+    const terms=["中文 · "+n.zh,"英文 · "+n.en,"印尼文 · "+n.ind,"取名理由"];
+    const breakdown=node("dl",null,"meaning-breakdown");
+    breakdown.append(...n.breakdown.map((description,index)=>{
+      const row=node("div",null,"meaning-row");
+      row.append(node("dt",terms[index]),node("dd",description));
+      return row;
+    }));
+    target.append(breakdown);
+  }else{
+    target.append(node("p",content));
+  }
   if(key==="meaning" && n.meaningLinks){
     const sources=node("div",null,"meaning-sources");
     for(const [label,url] of n.meaningLinks){
