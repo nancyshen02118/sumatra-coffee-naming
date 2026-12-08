@@ -83,8 +83,8 @@ function setActive(i) {
   document.documentElement.style.setProperty("--tint",n.tint);
   document.body.dataset.mood=positioning[n.id][0];
   copy("context",recommendations[n.id]+" · "+n.angle);
-  copy("position",positioning[n.id][1]);copy("chineseName",n.zh);copy("name",displayName(n));byId("name").lang=n.primary==="ind"?"id":"en";
-  copy("nameTranslation",translation(n));copy("hook",n.hook);copy("lede",n.lede);
+  copy("position",positioning[n.id][1]);copy("chineseName",n.zh);copy("name",n.en);
+  copy("indonesianName",n.ind);copy("hook",n.hook);copy("lede",n.lede);
   byId("collage").replaceChildren(...n.ideas.map(([title,caption],index)=>{
     const button=node("button",null,"tile");button.type="button";
     button.setAttribute("aria-label",title+"，"+caption);
